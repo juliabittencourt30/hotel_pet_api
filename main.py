@@ -21,7 +21,6 @@ def erro_de_banco(request: Request, exc: MySQLError):
     )
 
 
-# MODELOS DOS DADOS
 
 class Tutor(BaseModel):
     nome: str = Field(min_length=1, max_length=100)
@@ -34,7 +33,6 @@ class Pet(BaseModel):
     tutorId: int = Field(gt=0)
 
 
-# FUNÇÕES PARA REPRESENTAR OS DADOS
 
 def representar_tutores(tutor):
     return {
@@ -53,7 +51,6 @@ def representar_pets(pet):
     }
 
 
-# 1. LISTAR TUTORES
 
 @app.get("/listartutores")
 def listar_tutores():
@@ -69,7 +66,6 @@ def listar_tutores():
     }
 
 
-# 2. CONSULTAR TUTOR POR ID
 
 @app.get("/consultartutor/{id}")
 def consultar_tutor(id: int = Path(gt=0)):
@@ -93,7 +89,6 @@ def consultar_tutor(id: int = Path(gt=0)):
     }
 
 
-# 3. CRIAR TUTOR
 
 @app.post("/criartutor")
 def criar_tutor(tutor: Tutor):
@@ -117,7 +112,6 @@ def criar_tutor(tutor: Tutor):
     }
 
 
-# 4. ATUALIZAR TUTOR
 
 @app.put("/atualizatutor/{id}")
 def atualizar_tutor(tutor: Tutor, id: int = Path(gt=0)):
@@ -150,7 +144,6 @@ def atualizar_tutor(tutor: Tutor, id: int = Path(gt=0)):
     }
 
 
-# 5. EXCLUIR TUTOR
 
 @app.delete("/excluitutor/{id}")
 def excluir_tutor(id: int = Path(gt=0)):
@@ -186,8 +179,6 @@ def excluir_tutor(id: int = Path(gt=0)):
     }
 
 
-# 6. LISTAR PETS
-
 @app.get("/listarpets")
 def listar_pets():
     sql = "SELECT * FROM pets"
@@ -202,7 +193,6 @@ def listar_pets():
     }
 
 
-# 7. CONSULTAR PET POR ID
 
 @app.get("/consultarpet/{id}")
 def consultar_pet(id: int = Path(gt=0)):
@@ -226,7 +216,6 @@ def consultar_pet(id: int = Path(gt=0)):
     }
 
 
-# 8. CRIAR PET
 
 @app.post("/criarpet")
 def criar_pet(pet: Pet):
@@ -258,8 +247,6 @@ def criar_pet(pet: Pet):
         }
     }
 
-
-# 9. ATUALIZAR PET
 
 @app.put("/atualizapet/{id}")
 def atualizar_pet(pet: Pet, id: int = Path(gt=0)):
@@ -300,8 +287,6 @@ def atualizar_pet(pet: Pet, id: int = Path(gt=0)):
         }
     }
 
-
-# 10. EXCLUIR PET
 
 @app.delete("/excluipet/{id}")
 def excluir_pet(id: int = Path(gt=0)):
